@@ -69,6 +69,7 @@ function blogRoute(): Plugin {
       server.middlewares.use(devRewrite);
     },
     configurePreviewServer(server) {
+      server.middlewares.use(previewRewrite);
     },
   };
 }

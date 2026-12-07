@@ -433,10 +433,11 @@ if (existsSync(indexPath)) {
   console.log('  dist/index.html (SITE_URL injected)');
 }
 
-/* sitemap: homepage + 2 service pages + 8 articles = 11 URLs */
+/* sitemap: homepage + 3 service pages + blog listing + 8 articles = 13 URLs */
 const SERVICE_PAGES = [
   {loc: `${siteUrl}/ai-developer`, priority: '0.9'},
   {loc: `${siteUrl}/digital-marketer`, priority: '0.9'},
+  {loc: `${siteUrl}/editor`, priority: '0.9'},
 ];
 const today = new Date().toISOString().slice(0, 10);
 
@@ -450,11 +451,12 @@ const sitemapPosts = SITEMAP_BLOG_SLUGS.map((slug) => {
 const urls = [
   {loc: `${siteUrl}/`, priority: '1.0'},
   ...SERVICE_PAGES,
+  {loc: `${siteUrl}/blog`, priority: '0.9'},
   ...sitemapPosts.map((p) => ({loc: `${siteUrl}/blog/${p.slug}`, priority: '0.8'})),
 ];
 
-if (urls.length !== 11) {
-  console.warn(`  ! sitemap has ${urls.length} URLs; expected 11`);
+if (urls.length !== 13) {
+  console.warn(`  ! sitemap has ${urls.length} URLs; expected 13`);
 }
 
 /* Image sitemap — helps "Sakshi Gill" photos surface in Google image search */
