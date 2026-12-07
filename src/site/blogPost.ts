@@ -252,18 +252,23 @@ function onScroll(): void {
 window.addEventListener('scroll', onScroll, {passive: true});
 
 async function boot(): Promise<void> {
-  render();
-  onScroll();
+  // Keep prerendered/rendered articles. Render once, only after checking for
+  // newer published posts; an empty shell gets the seed fallback.
+  const hasRenderedArticle = Boolean(main.querySelector('article'));
+  let shouldRender = !hasRenderedArticle;
+
   try {
     const rows = await loadBlogPosts();
     if (rows && rows.length) {
       posts = rows;
-      render();
-      onScroll();
+      shouldRender = true;
     }
   } catch {
-    // seed copy already rendered
+    // Rendered copy or seed fallback will be shown.
   }
+
+  if (shouldRender) render();
+  onScroll();
 }
 
 boot();

@@ -278,18 +278,24 @@ window.addEventListener(
 /* ---------- boot ---------- */
 
 async function boot(): Promise<void> {
-  list();
+  // Keep prerendered/rendered cards. Render once, only after checking for
+  // newer published posts; an empty shell gets the seed fallback.
+  const hasRenderedListing = Boolean(app.querySelector('.card'));
+  let shouldRender = !hasRenderedListing;
+
   try {
     const rows = await loadBlogPosts();
     if (rows && rows.length) {
       // Newest first, as specified.
       posts = rows.slice().sort((a, b) => (dateOf(b) < dateOf(a) ? -1 : 1));
       page = 1;
-      list();
+      shouldRender = true;
     }
   } catch {
-    // seed copy already rendered
+    // Rendered copy or seed fallback will be shown.
   }
+
+  if (shouldRender) list();
 }
 
 boot();
